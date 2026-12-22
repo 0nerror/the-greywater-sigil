@@ -1,6 +1,6 @@
 'use strict';
 /* THE GREYWATER SIGIL - engine. 640x480 screen: 640x400 pre-rendered scene + 80px bar. */
-const cv=document.getElementById('c'),X=cv.getContext('2d');cv.width=1280;cv.height=960;
+const cv=document.getElementById('c'),X=cv.getContext('2d');
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const SB=mk(640,400),G=SB.getContext('2d',{willReadFrequently:true}),OLD=mk(640,400),OG=OLD.getContext('2d');
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,pick=a=>a[Math.random()*a.length|0],mod=(a,n)=>((a%n)+n)%n,TAU=Math.PI*2;
@@ -36,10 +36,12 @@ function box(x,y,w,h,fill='rgba(14,10,12,.9)',edge='#8a6a34'){X.fillStyle=fill;X
 
 /* ---------- buttons: anything drawn with btn() is clickable that frame ---------- */
 let BT=[],BTn=[];
-function btn(id,x,y,w,h,label,fn,o={}){const hv=mx>=x&&mx<x+w&&my>=y&&my<y+h;BTn.push({id,x,y,w,h,fn,label});
+function btn(id,x,y,w,h,label,fn,o={}){if(BTQ){BTQ.push({id,label,fn});return false}const hv=over(x,y,w,h);hit(id,x,y,w,h,fn,{label});
   if(!o.bare){const g=X.createLinearGradient(0,y*2,0,(y+h)*2);g.addColorStop(0,hv?'#d8ac54':'#8d6a34');g.addColorStop(1,hv?'#a27a34':'#533c1c');X.fillStyle=g;X.fillRect(x*2,y*2,w*2,h*2);X.strokeStyle='#120b06';X.lineWidth=2;X.strokeRect(x*2+1,y*2+1,w*2-2,h*2-2);X.fillStyle=hv?'rgba(255,240,190,.7)':'rgba(255,230,170,.35)';X.fillRect(x*2+2,y*2+2,w*2-4,2)}
   if(label)T(label,x+w/2,y+h/2+(o.s||17)*.31,{al:'center',c:o.bare?(hv?'#ffdf8a':o.c||'#e8d8b0'):(hv?'#1a0e04':'#f4e4b8'),s:o.s||17,sh:hv&&!o.bare?0:1,f:o.f});return hv}
-function hitBtn(){for(let i=BT.length-1;i>=0;i--){const b=BT[i];if(mx>=b.x&&mx<b.x+b.w&&my>=b.y&&my<b.y+b.h)return b}return null}
+const hit=(id,x,y,w,h,fn,o)=>BTn.push(Object.assign({id,x:TF.x+x*TF.z,y:TF.y+y*TF.z,w:w*TF.z,h:h*TF.z,fn},o));
+/* fingers get some slack: the nearest button within a few units still counts */
+function hitBtn(){for(let i=BT.length-1;i>=0;i--){const b=BT[i];if(ux>=b.x&&ux<b.x+b.w&&uy>=b.y&&uy<b.y+b.h)return b}if(!touch)return null;let r=null,d=11;for(const b of BT){const e=Math.hypot(Math.max(b.x-ux,0,ux-b.x-b.w),Math.max(b.y-uy,0,uy-b.y-b.h));if(e<d){d=e;r=b}}return r}
 
 /* ---------- sound: everything synthesised ---------- */
 let AC=null,MG,rev,amb={};

@@ -16,7 +16,7 @@ Needs Python 3.13. Blender comes in as a Python package, so you do not have to i
 2. Preview it: `venv/bin/python render.py den -p` writes quick pictures to `prev/`.
 3. Render it: `venv/bin/python render.py den` writes the final pictures and click areas to `out/`.
 4. Put it in the game: `venv/bin/python pack.py` updates `../data.js` and leaves every other room alone.
-5. In `../index.html`, raise the number in `?v=5` on the script lines so browsers fetch the new files.
+5. In `../index.html`, raise the number in `?v=6` on the script lines so browsers fetch the new files.
 
 A room takes a few minutes on four processor cores. The whole house takes about an hour.
 
@@ -28,4 +28,4 @@ A room takes a few minutes on four processor cores. The whole house takes about 
 - `puz.py`: puzzle boards, pieces and item icons
 - `render.py`, `names.py`, `pack.py`: the steps above
 - `single.py`: builds `../greywater-sigil.html`, the one-file offline version
-- `tests/`: a mouse-only playthrough and checks of the endings, saves and touch. They need Node and Playwright, and they contain every solution.
+- `tests/`: a full playthrough by mouse, or by touch with `--tall` or `--side`, and checks of the endings, saves and touch. They need Node and Playwright, and they contain every solution.

@@ -30,22 +30,23 @@ html,body{height:100%}
 body{background:var(--desk);color:var(--ink);font:18px/1.35 'GWfell',Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;padding-block:12px;margin:0;
  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .crt{position:relative;box-sizing:border-box;width:min(100%,calc((100dvh - 84px)*4/3));aspect-ratio:4/3;border:12px solid var(--case);border-radius:16px;box-shadow:0 0 0 2px var(--case-hi),0 18px 50px rgba(0,0,0,.8);background:#000}
-.crt:fullscreen{width:100vw;height:100vh;border:0;border-radius:0;display:flex;align-items:center;justify-content:center;aspect-ratio:auto}
-.crt:fullscreen canvas{width:min(100vw,133.33vh);height:auto}
 canvas{display:block;width:100%;height:auto;cursor:none;touch-action:none;border-radius:4px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 p{margin:0;text-align:center;max-width:68ch}
 b{color:var(--brass);font-weight:normal}
-@media (max-width:560px),(max-height:480px){.crt{border-width:5px;border-radius:8px}p{font-size:15px}}
-@media (max-height:480px){p{display:none}.crt{width:min(100%,calc((100dvh - 24px)*4/3))}}
+.crt.phone,.crt:fullscreen{position:fixed;inset:0;width:auto;height:auto;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;display:flex;align-items:center;justify-content:center;
+ padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.crt.phone canvas,.crt:fullscreen canvas{border-radius:0;flex:none}
+.crt.phone~p{display:none}
 </style>
 </head><body>
 <noscript><h1>The Greywater Sigil</h1><p>Free first-person point-and-click horror adventure. Explore a clockmaker's puzzle house in Greywater, Massachusetts, 1924, and solve 18 hands-on puzzles. Plays in your browser.</p><p>This game needs JavaScript turned on to play.</p></noscript>
 <div class="crt"><canvas id="c" width="1280" height="960" role="img" aria-label="The Greywater Sigil, a point-and-click horror game"></canvas></div>
 <p><b>Click</b> to use or look closer. <b>Right-click</b> or press and hold to look. Click a thing you carry, then whatever you want to try it on.</p>
-<script src="data.js?v=5"></script>
-<script src="engine.js?v=5"></script>
-<script src="story.js?v=5"></script>
-<script src="puzzles.js?v=5"></script>
-<script src="main.js?v=5"></script>
+<script src="data.js?v=6"></script>
+<script src="engine.js?v=6"></script>
+<script src="story.js?v=6"></script>
+<script src="puzzles.js?v=6"></script>
+<script src="layout.js?v=6"></script>
+<script src="main.js?v=6"></script>
 
 </body></html>
