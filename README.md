@@ -10,6 +10,12 @@ No download or install needed. Works on desktop and mobile browsers.
 
 Fonts: VT323, IM Fell DW Pica and IM Fell English SC, under the SIL Open Font License (see FONT-LICENSES.txt).
 
+## License
+
+Free to play, use, copy, share and change, for anything noncommercial. **You may not sell the game or use it to make money.** If you share a copy, include the license or a link to it, and keep the copyright notice.
+
+Copyright 2026 0nerror. [PolyForm Noncommercial License 1.0.0](LICENSE.txt). The fonts included with the game are other people's work under the SIL Open Font License (see FONT-LICENSES.txt), and are not covered by this license.
+
 ## More free browser games
 
 - [Pillar Pals](https://0nerror.github.io/pillar-pals/)
